@@ -1,4 +1,4 @@
-# CMA-DTI: Cross-Modal Semantic Alignment Framework for Cold-Start Drug-Target Interaction Prediction
+# Cross-Modal Semantic Alignment Framework for Cold-Start Drug-Target Interaction Prediction
 
 This repository contains the official implementation of **CMA-DTI**, a deep learning framework for drug-target interaction (DTI) prediction, with a focus on **cold-start scenarios**. The model leverages pre-trained representations (ChemBERTa-2 for drugs, ESM2 for proteins) and introduces a **dual-channel encoder** plus a **bidirectional cross-modal semantic alignment** module to bridge the semantic gap between chemical and biological spaces.
 
