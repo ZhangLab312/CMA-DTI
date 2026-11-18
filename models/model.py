@@ -21,9 +21,9 @@ def get_nlayers(module, N):
     return nn.ModuleList([copy.deepcopy(module) for i in range(N)])
 
 
-class LightAttention(nn.Module):
+class HybridAttention(nn.Module):
     def __init__(self, embeddings_dim=1024, output_dim=128, dropout=0.25, kernel_size=9, conv_dropout: float = 0.25):
-        super(LightAttention, self).__init__()
+        super(HybridAttention, self).__init__()
         
         self.feature_convolution = nn.Conv1d(embeddings_dim, embeddings_dim, kernel_size, stride=1,
                                              padding=kernel_size // 2)
@@ -199,7 +199,7 @@ class HierarchyT(nn.Module):
         self.bn = nn.BatchNorm1d(atom_dim)
         self.n_delayers = n_delayers
 
-        self.light_attention = LightAttention(embeddings_dim=hid_dim, output_dim=hid_dim, dropout=dropout)
+        self.hybrid_attention = HybridAttention(embeddings_dim=hid_dim, output_dim=hid_dim, dropout=dropout)
         
         self.Decoder = nn.ModuleList(
             [DecoderLayer(hid_dim, n_heads, dropout, device) for i
@@ -233,7 +233,7 @@ class HierarchyT(nn.Module):
 
             src_mask = torch.ones(src.shape[0], src.shape[1], dtype=torch.bool, device=src.device)
 
-        src_processed = self.light_attention(src, src_mask)
+        src_processed = self.hybrid_attention(src, src_mask)
 
         batch_size, seq_len, hid_dim = src.shape
         src_global = src_processed.unsqueeze(1).expand(-1, seq_len, -1)
